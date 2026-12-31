@@ -1,6 +1,5 @@
 const $ = (s) => document.querySelector(s);
 
-/* Tile faces, topic icons and scattered decorations */
 const svg = (body) => `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const DOT = (x, y, c) => `<circle cx="${x}" cy="${y}" r="3.6" stroke="${c}"/><circle cx="${x}" cy="${y}" r=".6" stroke="${c}"/>`;
 const ICONS = {
@@ -25,7 +24,6 @@ const KINDS = [
   ["flowers", [["ink", FACES.flower]]],
 ];
 
-/* ---------- state: game in the URL, language remembered ---------- */
 const ids = Object.keys(GAMES);
 let game = ids[0];
 let lang = (() => { try { return localStorage.getItem("mahjong-lang"); } catch { return null; } })();
@@ -33,8 +31,9 @@ if (!WORDS[lang]) lang = navigator.language.startsWith("zh") ? "zh" : "en";
 const readHash = () => { const h = location.hash.slice(1); if (GAMES[h]) game = h; };
 
 const onlyHere = (id, topic) => {
-  const [x, y] = ids.filter((o) => o !== id).map((o) => GAMES[o].rules[topic].id);
-  return x === y && x !== GAMES[id].rules[topic].id;
+  const own = GAMES[id].rules[topic].variant;
+  const others = new Set(ids.filter((o) => o !== id).map((o) => GAMES[o].rules[topic].variant));
+  return others.size === 1 && !others.has(own);
 };
 const face = (g) => `<span class="tile region" aria-hidden="true">${g.zh.face}</span>`;
 
@@ -107,5 +106,7 @@ document.addEventListener("animationend", (e) => {
   if (e.animationName === "hop") e.target.classList.remove("hop");
 });
 addEventListener("hashchange", () => { readHash(); show(game); });
+$("#games").style.setProperty("--games", ids.length);
+$("#games").style.setProperty("--rows", Object.keys(TOPICS).length + 2);
 readHash();
 render();

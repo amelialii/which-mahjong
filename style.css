@@ -39,7 +39,6 @@ button {
 :focus-visible { outline: 3px solid #176498; outline-offset: 4px; border-radius: 12px; }
 .hero, main { max-width: 600px; margin: auto; padding-inline: var(--gutter); }
 
-/* Mahjong tiles */
 .tile {
   --w: 34px;
   --line: 2px;
@@ -55,7 +54,6 @@ button {
 .tile .icon { width: 79%; }
 .red { color: var(--red); }
 
-/* Masthead */
 .hero {
   position: relative; isolation: isolate;
   display: grid; grid-template-columns: 1fr auto; align-items: center;
@@ -96,7 +94,6 @@ h1 {
 .confetti > :nth-child(7) { right: 12%; top: 40%; color: #ffabb9; transform: rotate(-15deg); }
 .confetti > :nth-child(8) { right: 21%; bottom: 5%; color: white; }
 
-/* The region selector stays within reach as the guide scrolls. */
 [data-id="gd"] { --wash: #ffe0e6; --accent: #ffadbf; --letter: #db2e43; }
 [data-id="sc"] { --wash: #d8f1ff; --accent: #93d0f5; --letter: #1676ae; }
 [data-id="fj"] { --wash: #dcf5d9; --accent: #9addac; --letter: #148259; }
@@ -109,7 +106,6 @@ h1 {
 .picker button[aria-pressed="true"] { background: var(--accent); font-weight: 650; }
 .picker button:active, #lang:active { transform: translateY(3px); box-shadow: none; }
 
-/* One regional guide on phones */
 article {
   display: none; background: #fffefd;
   border: 2.5px solid var(--ink); border-radius: 24px;
@@ -157,6 +153,7 @@ mark { display: inline-block; font-size: .8125rem; padding: 1px 8px; background:
 .kind > div { display: flex; gap: 4px; }
 .kind .tile { --w: clamp(22px, 6.9vw, 28px); --line: 1.5px; }
 .kind small { display: block; margin-top: 5px; line-height: 1.2; color: var(--soft); font-size: .8125rem; }
+:lang(zh) .kind small { white-space: nowrap; }
 .kind.out > div { opacity: .32; }
 .kind.out small { text-decoration: line-through; }
 .kind.flower .tile { background: #ffe8ee; }
@@ -192,7 +189,6 @@ footer { margin: auto; padding: 30px 20px 34px; text-align: center; font-size: .
   .confetti > :nth-child(8) { right: 24%; bottom: 12%; }
 }
 
-/* Compare all three guides with matching topics aligned across the page. */
 @media (min-width: 1080px) {
   :root { --pad: clamp(17px, 5vw - 37px, 22px); }
   .hero, main { max-width: 1250px; padding-inline: 30px; }
@@ -210,8 +206,8 @@ footer { margin: auto; padding: 30px 20px 34px; text-align: center; font-size: .
   .confetti > :nth-child(9) { left: 12%; top: 20%; color: white; width: 32px; }
   .confetti > :nth-child(10) { right: 14%; top: 41%; color: white; }
   .picker { display: none; }
-  .games { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(11, auto); column-gap: 22px; }
-  article, article.on { display: grid; grid-row: span 11; grid-template-rows: subgrid; position: relative; }
+  .games { display: grid; grid-template-columns: repeat(var(--games), minmax(0, 1fr)); grid-template-rows: repeat(var(--rows), auto); column-gap: 22px; }
+  article, article.on { display: grid; grid-row: span var(--rows); grid-template-rows: subgrid; position: relative; }
   article > header { align-content: start; padding-block: 19px; }
   .region { --w: 46px; }
   .kinds { column-gap: clamp(12px, 6vw - 53px, 20px); }
