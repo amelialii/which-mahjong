@@ -11,7 +11,6 @@ const ICONS = {
   win: `<path d="M2 7l5 5 5-8 5 8 5-5-2 13H4z" fill="#ffcf50"/><path d="M5 16h14"/>`,
   after: `<path stroke="#3081ba" stroke-width="3" d="M20 12a8 8 0 1 1-2.3-5.4M19.5 2v5.5H14"/>`,
   kong: `<circle cx="12" cy="12" r="9.5" fill="#ffdc65"/><rect x="9" y="9" width="6" height="6" rx="1" fill="white"/>`,
-  special: `<path stroke="#e3424e" stroke-width="4" d="M12 4v10M12 19.5v.01"/>`,
 };
 const FACES = {
   dots: svg(DOT(6, 4, "#2b6cb0") + DOT(12, 12, "#d8232f") + DOT(18, 20, "#1c7a4c")),
@@ -27,14 +26,9 @@ const KINDS = [
 const ids = Object.keys(GAMES);
 let game = ids[0];
 let lang = (() => { try { return localStorage.getItem("mahjong-lang"); } catch { return null; } })();
-if (!WORDS[lang]) lang = navigator.language.startsWith("zh") ? "zh" : "en";
+if (!WORDS[lang]) lang = "zh";
 const readHash = () => { const h = location.hash.slice(1); if (GAMES[h]) game = h; };
 
-const onlyHere = (id, topic) => {
-  const own = GAMES[id].rules[topic].variant;
-  const others = new Set(ids.filter((o) => o !== id).map((o) => GAMES[o].rules[topic].variant));
-  return others.size === 1 && !others.has(own);
-};
 const face = (g) => `<span class="tile region" aria-hidden="true">${g.zh.face}</span>`;
 
 const blossom = svg(`<path d="M8 7a4 4 0 0 1 8 0c6-2 9 6 3 8 4 5-3 10-7 5-4 5-11 0-7-5-6-2-3-10 3-8Z" fill="currentColor" stroke-width="1.4"/><circle cx="12" cy="12.5" r="3" fill="#ffd75b" stroke="none"/>`);
@@ -54,7 +48,7 @@ function gameCard(id) {
   const rows = Object.keys(TOPICS).map((k, i) => {
     const [say, more] = g.rules[k][lang];
     return `<section class="rule" style="--i:${i}"><span class="tile">${svg(ICONS[k])}</span><div>
-      <h3>${TOPICS[k][lang]}${onlyHere(id, k) ? ` <mark>${w.only}</mark>` : ""}</h3>
+      <h3>${TOPICS[k][lang]}</h3>
       <p class="say">${say}</p><p>${more}</p>${k === "tiles" ? kinds : ""}</div>${friend(friends[k])}</section>`;
   }).join("");
   return `<article data-id="${id}" class="${id === game ? "on" : ""}" aria-label="${t.name}">
@@ -64,6 +58,12 @@ function gameCard(id) {
     ${rows}
     <section class="ask">${friend("momonga")}<h3>${w.ask}</h3><ul>${t.ask.map((q) => `<li>${q}</li>`).join("")}</ul></section>
   </article>`;
+}
+
+function dealCard() {
+  const d = DEAL[lang];
+  return `<header><span class="tile">${svg(ICONS.start)}</span><h2>${d.title}</h2></header>
+    <ol>${d.steps.map((s) => `<li>${s}</li>`).join("")}</ol>`;
 }
 
 function show(id) {
@@ -77,10 +77,10 @@ function render() {
   document.title = $("#title").textContent = w.title;
   $("#lang span").textContent = w.swap;
   $("#lang").lang = lang === "zh" ? "en" : "zh-CN";
-  $("#foot").textContent = w.foot;
   $("#picker").setAttribute("aria-label", w.pick);
   $("#picker").innerHTML = ids.map((id) => `<button data-id="${id}">${GAMES[id][lang].name}</button>`).join("");
   $("#games").innerHTML = ids.map(gameCard).join("");
+  $("#deal").innerHTML = dealCard();
   document.querySelectorAll(".friend").forEach((b) => {
     const name = b.classList[1];
     const who = w.friends[name];

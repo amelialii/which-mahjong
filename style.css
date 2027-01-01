@@ -135,7 +135,6 @@ article > header small { color: var(--soft); font-size: 1rem; font-weight: 500; 
 .rule > .tile { --back: var(--accent); margin-top: 3px; }
 .rule > div { min-width: 0; flex: 1; display: flex; flex-direction: column; }
 h3 { font-weight: 550; font-size: .9375rem; color: var(--soft); }
-mark { display: inline-block; font-size: .8125rem; padding: 1px 8px; background: var(--wash); color: var(--ink); border-radius: 20px; margin-left: 4px; }
 .say { font-size: 1.3125rem; font-weight: 610; line-height: 1.2; margin: 1px 0 4px; text-wrap: balance; }
 .rule p:last-of-type { text-wrap: pretty; }
 .rule .friend {
@@ -165,8 +164,26 @@ mark { display: inline-block; font-size: .8125rem; padding: 1px 8px; background:
 .ask li { display: flex; gap: 10px; padding-block: 4px; }
 .ask li::before { content: ""; flex: none; margin-top: .45em; width: 8px; height: 8px; background: var(--letter); border-radius: 50%; }
 
-footer { margin: auto; padding: 30px 20px 34px; text-align: center; font-size: .9375rem; text-wrap: balance; }
-.walk { width: 164px; margin: 0 auto 12px; }
+.deal {
+  --wash: #ffefb0; --accent: #ffd75b;
+  margin-top: 24px; background: #fffefd;
+  border: 2.5px solid var(--ink); border-radius: 24px; box-shadow: 0 5px 0 #e7be7c;
+}
+.deal header {
+  display: flex; align-items: center; gap: 14px; padding: 14px var(--pad);
+  background: var(--wash); border-bottom: 2px solid; border-radius: 21px 21px 0 0;
+}
+.deal header .tile { --back: var(--accent); }
+.deal ol { display: grid; gap: 14px; padding: 18px var(--pad) 20px; list-style: none; counter-reset: step; }
+.deal li { display: flex; gap: 12px; counter-increment: step; text-wrap: pretty; }
+.deal li::before {
+  content: counter(step); flex: none; display: grid; place-items: center;
+  width: 26px; height: 26px; margin-top: -2px; background: var(--accent);
+  border: 2px solid var(--ink); border-radius: 50%; font-size: .9375rem; font-weight: 600; line-height: 1;
+}
+
+footer { padding: 30px 20px 34px; }
+.walk { width: 164px; margin: auto; }
 
 @keyframes hop { 32% { transform: translateY(-14px) rotate(4deg); } 65% { transform: none; } 81% { transform: translateY(-5px); } }
 .friend.hop { animation: hop .5s ease-out; }
@@ -217,6 +234,7 @@ footer { margin: auto; padding: 30px 20px 34px; text-align: center; font-size: .
     display: block; margin-right: 0; margin-left: calc(-1 * var(--pad) - 20px); width: calc(54px + var(--pad));
   }
   article:not(:first-child) .rule:has(.chiikawa, .kurimanju) > .tile { display: inline-grid; }
+  .deal ol { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
   .ask { position: static; margin-top: 4px; }
   .momonga { right: 35%; width: 94px; }
   article:not(:first-child) .momonga { display: none; }
